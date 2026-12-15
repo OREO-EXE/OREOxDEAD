@@ -1,0 +1,16 @@
+/* THE FINAL SCENE (Finale.tsx): the quiet beach, then the deep water below it */
+.fn-view { display: grid; align-items: start; }
+.fn-head { display: grid; justify-items: center; padding: calc(var(--nav-h) + 7vh) var(--g) 0; text-align: center; }
+.fn-head .eyebrow { color: var(--white); }
+.fn-title { margin: 0; font: 400 clamp(3.6rem, 9vw, 8rem)/.9 var(--f-mark); text-shadow: 0 .05em 0 var(--deep); }
+.fn-line { max-width: 33rem; margin: 1.1rem 0 0; font: 500 clamp(1.0625rem, 1.4vw, 1.25rem)/1.5 var(--f-text); }
+.fn-dock { position: relative; display: grid; justify-items: center; gap: 1.25rem; padding: 2.5rem var(--g) 2rem; text-align: center; background: #082458; }
+.fn-surf { position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(1.6rem, 4vw, 3.6rem); fill: #082458; overflow: visible; }
+.fn-foam { fill: none; stroke: #fff; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.fn-nav, .fn-social { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.75rem; margin: 0; padding: 0; list-style: none; }
+.fn-nav a, .fn-social a { display: inline-block; padding: .45rem 0; font-weight: 600; transition: color .2s; }
+.fn-nav a:hover, .fn-social a:hover { color: var(--gold); }
+.fn-nav .fn-top { color: var(--gold); }
+.fn-social b { font-weight: 600; color: var(--sky); }
+.fn-legal { margin: .5rem 0 0; font-size: .9375rem; color: rgba(255, 255, 255, .8); }
+.fn-disclaimer { max-width: 40rem; font-size: .8125rem; line-height: 1.55; color: rgba(255, 255, 255, .68); }

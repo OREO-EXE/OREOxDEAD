@@ -1,0 +1,73 @@
+/*
+ * THE OPENING (Opening.tsx): 10.8s, transform + opacity only.
+ *   0.0-3.6  out of the cloud, down onto the sea at first light
+ *   3.4-6.0  the four islands, from the sky
+ *   5.8-8.6  over the bow; the title lands
+ *   8.6-10.8 clouds close, then part onto the live hero
+ */
+.op { position: fixed; inset: 0; z-index: 100; overflow: hidden; pointer-events: none; background: #0a2a66; }
+.op img { position: absolute; display: block; max-width: none; user-select: none; }
+.op-full { animation: op-bg .01s linear 9.15s forwards; }
+@keyframes op-bg { to { background: transparent; } }
+.op-shot { position: absolute; inset: -2%; opacity: 0; }
+.op-shot img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.op-s1 { opacity: 1; animation: s1 3.7s cubic-bezier(.3, 0, .35, 1) both, op-hide .01s linear 4.1s forwards; transform-origin: 52% 62%; }
+.op-s2 { animation: op-show .5s linear 3.4s forwards, s2 3.1s cubic-bezier(.2, 0, .5, 1) 3.4s both, op-hide .01s linear 6.6s forwards; }
+.op-s3 { animation: op-show .5s linear 5.9s forwards, s3 3.4s cubic-bezier(.2, 0, .3, 1) 5.9s both, op-hide .01s linear 9.2s forwards; transform-origin: 50% 48%; }
+@keyframes s1 { from { transform: translateY(16%) scale(1.5); } 45% { transform: translateY(1%) scale(1.08); } to { transform: scale(1.5); } }
+@keyframes s2 { from { transform: translate(5%, -4%) scale(1.45); } to { transform: translate(-4%, 2%) scale(1.14); } }
+@keyframes s3 { from { transform: scale(1.02); filter: brightness(1); } 40% { filter: brightness(.62); } to { transform: scale(1.16); filter: brightness(.62); } }
+@keyframes op-show { to { opacity: 1; } }
+@keyframes op-hide { to { visibility: hidden; } }
+@keyframes op-in { from { opacity: 0; } }
+.op-bank { left: -20%; top: -30%; width: 140%; height: 160%; object-fit: fill; animation: bank 2.1s cubic-bezier(.6, 0, .3, 1) .15s both; }
+@keyframes bank { to { transform: translateY(-105%) scale(1.5); } }
+
+.op-bars i { position: absolute; left: 0; right: 0; height: 9vh; background: #061633; transform-origin: 50% 0; }
+.op-bars i:last-child { bottom: 0; transform-origin: 50% 100%; }
+.op-full .op-bars i { animation: bar-out .9s var(--ease-io) 8.9s forwards; }
+.op-short .op-bars i { animation: bar-out .6s var(--ease-io) .1s forwards; }
+@keyframes bar-out { to { transform: scaleY(0); } }
+
+.op-skip { position: fixed; z-index: 101; right: 1.25rem; bottom: calc(9vh + 1rem); padding: .65rem 1.1rem; font: 600 .875rem/1 var(--f-text); color: var(--white); background: rgba(6, 22, 51, .55); border: 1.5px solid rgba(255, 255, 255, .55); border-radius: 999px; cursor: pointer; animation: op-in .5s ease .6s backwards; }
+.op-skip:hover { color: var(--ink); background: var(--white); }
+
+.opt-card { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 1rem; text-align: center; color: var(--white); animation: opt-out .7s var(--ease-io) 8.7s forwards; }
+.opt-word { position: relative; display: flex; margin: 0; font: 400 clamp(4rem, 15vw, 13rem)/.9 var(--f-mark); letter-spacing: .01em; }
+.opt-word span { display: block; overflow: hidden; padding: .06em .01em 0; }
+.opt-word b { display: block; font-weight: 400; animation: opt-letter .9s var(--ease-out) calc(6.5s + var(--i) * 65ms) backwards; }
+.opt-word .dot b { color: var(--gold); }
+.opt-sub { margin: 0; font: 500 clamp(1rem, 1.6vw, 1.35rem)/1.4 var(--f-text); color: rgba(255, 255, 255, .85); animation: op-rise .8s var(--ease-out) 7.3s backwards; }
+@keyframes opt-letter { from { transform: translateY(130%); } }
+@keyframes op-rise { from { opacity: 0; transform: translateY(1rem); } }
+@keyframes opt-out { to { opacity: 0; transform: scale(.82) translateY(-6vh); } }
+
+/* ---------- the clouds part onto the live hero ---------- */
+.op-part { position: absolute; inset: 0; opacity: 0; }
+.op-full .op-part { animation: op-show .5s ease-out 8.65s forwards; }
+.op-short .op-part { opacity: 1; }
+
+.op-part img { height: auto; }
+.opp-l { left: -8%; top: -6%; width: 72%; }
+.opp-r { right: -8%; top: 0; width: 70%; scale: -1 1; }
+.opp-b { left: -15%; bottom: -20%; width: 130%; height: 80%; object-fit: fill; }
+.op-full .opp-l { animation: part-l 1.8s cubic-bezier(.55, 0, .2, 1) 9.2s forwards; }
+.op-full .opp-r { animation: part-r 1.8s cubic-bezier(.55, 0, .2, 1) 9.2s forwards; }
+.op-full .opp-b { animation: part-b 1.8s cubic-bezier(.55, 0, .2, 1) 9.1s forwards; }
+.op-short .opp-l { animation: part-l 1.1s cubic-bezier(.55, 0, .2, 1) forwards; }
+.op-short .opp-r { animation: part-r 1.1s cubic-bezier(.55, 0, .2, 1) forwards; }
+.op-short .opp-b { animation: part-b 1.1s cubic-bezier(.55, 0, .2, 1) forwards; }
+.op-short { background: transparent; }
+@keyframes part-l { to { transform: translate(-80%, -10vh) scale(1.3); opacity: 0; } }
+@keyframes part-r { to { transform: translate(80%, -10vh) scale(1.3); opacity: 0; } }
+@keyframes part-b { to { transform: translateY(70vh) scale(1.3); opacity: 0; } }
+
+/* skipped: everything still on screen clears in half a second */
+.op.is-leaving { animation: op-gone .5s ease-out forwards !important; }
+@keyframes op-gone { to { opacity: 0; } }
+
+/* the hero arrives as the clouds part */
+.hero-in { opacity: 0; transform: translate3d(0, 1.5rem, 0); }
+html.is-open .hero-in { opacity: 1; transform: none; transition: opacity 1s var(--ease-out), transform 1.2s var(--ease-out); transition-delay: calc(var(--d, 0) * 110ms + .2s); }
+
+@media (max-width: 759px) { .opp-l, .opp-r { width: 160%; } }

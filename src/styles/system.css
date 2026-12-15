@@ -1,0 +1,144 @@
+/*
+ * OREO.EXE design system: blue ocean, white sky, one warm accent.
+ *
+ *   type     Bricolage Grotesque (display) · Inter (text) · Luckiest Guy
+ *            (the wordmark only) · JetBrains Mono (repo paths)
+ *   colour   ink (deep marine) carries text; ocean blue carries action;
+ *            sky and cyan carry atmosphere; cream appears only on sand and
+ *            the bounty card; gold is the single warm accent
+ *   motion   see "one language, two triggers" below; scroll-linked
+ *            parallax on wide screens only, all transform + opacity
+ */
+
+:root {
+  --ink: #0b2350;
+  --ink-2: #47608c;
+  --ink-3: #8a9cbd;
+  --ocean: #1463d8;
+  --ocean-2: #3d8cf0;
+  --deep: #0a3a8c;
+  --sky: #bfe3ff;
+  --sky-2: #e8f5ff;
+  --cyan: #4fd6f0;
+  --white: #ffffff;
+  --cream: #fbf4e4;
+  --sand: #f6ecd6;
+  --gold: #ffc93c;
+  --coral: #ff6b5e;
+  --line: rgba(11, 35, 80, .12);
+
+  --f-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --f-text: "Inter", system-ui, sans-serif;
+  --f-mark: "Luckiest Guy", "Bricolage Grotesque", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --wrap: 78rem;
+  --g: clamp(1.25rem, 4vw, 3rem);
+  --sec: clamp(6rem, 12vw, 10rem);
+  --nav-h: 4.25rem;
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --ease-io: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.4, .64, 1);
+
+  color: var(--white);
+  font-family: var(--f-text);
+  font-size: 100%;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: #0a3a8c;
+}
+@media (min-width: 1600px) { :root { font-size: 106.25%; } }
+@media (min-width: 2200px) { :root { font-size: 112.5%; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; overflow-x: clip; }
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; }
+::selection { color: var(--white); background: var(--ocean); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip-link { position: fixed; z-index: 200; left: 1rem; top: -4rem; padding: .7rem 1rem; color: var(--white); background: var(--ink); border-radius: .5rem; transition: top .2s; }
+.skip-link:focus { top: 1rem; }
+
+.wrap { width: min(var(--wrap), 100% - 2 * var(--g)); margin-inline: auto; }
+
+/* ---------- type ---------- */
+.eyebrow { display: inline-flex; align-items: center; gap: .6rem; margin: 0 0 1rem; font: 700 1rem/1.2 var(--f-text); letter-spacing: 0;  color: var(--gold); }
+.h2 { margin: 0; font: 800 clamp(2.4rem, 5.4vw, 4.75rem)/.98 var(--f-display); letter-spacing: -.035em; color: var(--white); text-wrap: balance; }
+.lead { max-width: 36rem; margin: 1.5rem 0 0; font-size: clamp(1.0625rem, 1.4vw, 1.25rem); line-height: 1.6; color: rgba(255, 255, 255, .92); }
+
+/* ---------- buttons ---------- */
+.btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.5rem; font: 700 1rem/1 var(--f-text); border: 0; border-radius: 999px; cursor: pointer; transition: translate .35s var(--ease-out), background-color .25s, color .25s; }
+.btn-primary { color: var(--ink); background: var(--white); box-shadow: 0 .8rem 1.6rem -.8rem rgba(2, 12, 40, .7); }
+.btn-primary:hover { background: var(--gold); translate: 0 -2px; }
+.btn-primary:disabled { opacity: .6; cursor: progress; translate: none; }
+.btn-ghost { color: var(--white); background: rgba(6, 28, 78, .45); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .7); }
+.btn-ghost:hover { translate: 0 -2px; background: rgba(6, 28, 78, .7); }
+
+/* ---------- navigation ---------- */
+.nav { position: fixed; z-index: 50; inset: 0 0 auto; display: flex; align-items: center; gap: 1.5rem; height: var(--nav-h); padding: 0 var(--g); color: var(--white); transition: background-color .35s, color .35s, box-shadow .35s, translate .7s var(--ease-out), opacity .7s; }
+.nav::before { content: ""; position: absolute; inset: 0 0 -2rem; z-index: -1; pointer-events: none; background: linear-gradient(180deg, rgba(6, 34, 100, .6), transparent); transition: opacity .35s; }
+.nav.is-scrolled::before { opacity: 0; }
+.nav.is-scrolled { background: rgba(5, 26, 74, .88); }
+html.is-opening .nav { opacity: 0; translate: 0 -100%; pointer-events: none; }
+.nav-logo { display: flex; align-items: center; gap: .6rem; margin-right: auto; font: 400 1.3rem/1 var(--f-mark); letter-spacing: .02em; }
+.nav-logo svg { width: 1.7rem; height: auto; overflow: visible; }
+.nav-links { display: flex; gap: .25rem; }
+.nav-links a { position: relative; padding: .6rem .8rem; font-weight: 600; font-size: .9375rem; border-radius: 999px; opacity: .85; transition: opacity .2s, background-color .2s; }
+.nav-links a:hover { opacity: 1; background: rgba(255, 255, 255, .16); }
+.nav-links a::after { content: ""; position: absolute; left: 50%; bottom: .2rem; width: .3rem; height: .3rem; margin-left: -.15rem; border-radius: 50%; background: var(--gold); scale: 0; transition: scale .35s var(--ease-spring); }
+.nav-links a.is-active { opacity: 1; }
+.nav-links a.is-active::after { scale: 1; }
+.nav-sound { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; background: none; border: 1.5px solid currentColor; border-radius: 50%; opacity: .7; cursor: pointer; transition: opacity .2s; }
+.nav-sound:hover, .nav-sound.is-on { opacity: 1; }
+.nav-sound svg { width: 1.15rem; }
+.nav-menu { display: none; }
+
+@media (max-width: 899px) {
+  .nav-menu { position: relative; z-index: 2; display: grid; gap: 6px; place-content: center; width: 2.75rem; height: 2.75rem; padding: 0; background: none; border: 0; cursor: pointer; }
+  .nav-menu i { display: block; width: 1.4rem; height: 2px; background: currentColor; transition: transform .35s var(--ease-out); }
+  .nav.is-menu .nav-menu i:first-child { transform: translateY(4px) rotate(45deg); }
+  .nav.is-menu .nav-menu i:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .nav-links { position: fixed; inset: 0; z-index: 1; flex-direction: column; justify-content: center; gap: .5rem; padding: var(--nav-h) var(--g) 2rem; background: var(--ocean); color: var(--white); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+  .nav-links a { font: 800 2rem/1.1 var(--f-display); letter-spacing: -.02em; translate: 0 .8rem; transition: translate .5s var(--ease-out), opacity .3s; }
+  .nav-links a::after { left: auto; right: 100%; top: 50%; bottom: auto; margin: -.15rem .5rem 0 0; }
+  .nav.is-menu { color: var(--white); background: transparent; box-shadow: none; }
+  .nav.is-menu .nav-links { opacity: 1; visibility: visible; }
+  .nav.is-menu .nav-links a { translate: 0 0; }
+  .nav-sound { order: 1; position: relative; z-index: 2; }
+  .nav-logo { position: relative; z-index: 2; }
+  .nav-menu { order: 2; }
+}
+
+/* ---------- motion: one language, two triggers ----------
+   --beat   how long something takes to arrive       --stagger  gap between items
+   data-reveal   once, when it scrolls into view (motion.ts)
+   .beat         each time its place comes up in a pinned chapter (Stage cue)
+   The hidden state itself has no transition, so nothing ever animates OUT on
+   load; only the arrival is eased. Hover uses `translate`, entrances use
+   `transform`, so the two never fight over one property. */
+:root { --beat: .85s; --stagger: 65ms; }
+.reveal-ready[data-reveal] { opacity: 0; transform: translate3d(0, 1.5rem, 0); }
+/* never clip the waiting state: a fully clipped box has no area, so the
+   observer that should reveal it would never fire */
+.reveal-ready[data-reveal="title"] { transform: none; }
+.reveal-ready[data-reveal="pin"] { transform: perspective(60rem) rotateX(38deg) rotate(-2deg); transform-origin: 50% 0; }
+.reveal-ready[data-reveal].is-visible { opacity: 1; transform: none; transition: opacity var(--beat) var(--ease-out), transform var(--beat) var(--ease-out); transition-delay: calc(var(--d, 0) * var(--stagger)); }
+.reveal-ready[data-reveal="title"].is-visible { transition: none; animation: beat-title 1.05s var(--ease-out) calc(var(--d, 0) * var(--stagger)) backwards; }
+.reveal-ready[data-reveal="pin"].is-visible { transform: rotate(-1.2deg); }
+.is-offstage *, .is-offstage *::before, .is-offstage *::after { animation-play-state: paused !important; }
+
+/* ---------- the world: one fixed stage, and places laid over it ---------- */
+.stage { position: fixed; inset: 0 0 auto; height: 100lvh; z-index: -1; background: #0a3a8c; }
+.stage canvas, .stage-plain { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage-plain { background-size: cover; background-position: center; transition: background-image .5s; }
+.place { position: relative; isolation: isolate; min-height: 100vh; min-height: 100svh; color: var(--white); }
+/* shade behind the words is drawn by the stage (Stage.tsx); without WebGL a
+   flat one stands in */
+.stage-plain::after { content: ""; position: absolute; inset: 0; background: rgba(4, 20, 58, .55); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+}
